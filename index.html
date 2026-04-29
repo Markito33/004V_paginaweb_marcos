@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Sonoro | Explorador de Música</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(63, 63, 70, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #a855f7;
+            background: rgba(39, 39, 42, 0.8);
+            transform: translateY(-4px);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #09090b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-zinc-200 custom-scrollbar" x-data="{ 
+    search: '', 
+    genres: [
+        { id: 1, title: 'Música Clásica', icon: 'music', origin: 'Europa (XVII–XIX)', ref: 'Mozart, Beethoven', hit: 'Sinfonía No. 9', tags: ['Complejidad', 'Orquesta'] },
+        { id: 2, title: 'Jazz', icon: 'saxophone', origin: 'Nueva Orleans', ref: 'Louis Armstrong, Miles Davis', hit: 'So What', tags: ['Improvisación', 'Swing'] },
+        { id: 3, title: 'Blues', icon: 'guitar', origin: 'Comunidades Afroamericanas', ref: 'B.B. King', hit: 'The Thrill Is Gone', tags: ['Melancolía', 'Raíz'] },
+        { id: 4, title: 'Rock', icon: 'zap', origin: 'EE.UU. (50s)', ref: 'The Beatles, Nirvana', hit: 'Bohemian Rhapsody', tags: ['Rebeldía', 'Guitarras'] },
+        { id: 5, title: 'Metal', icon: 'flame', origin: 'Evolución Rock (70s)', ref: 'Metallica, Iron Maiden', hit: 'Enter Sandman', tags: ['Pesado', 'Distorsión'] },
+        { id: 6, title: 'Pop', icon: 'star', origin: 'Global', ref: 'Michael Jackson, Taylor Swift', hit: 'Blinding Lights', tags: ['Pegadiza', 'Comercial'] },
+        { id: 7, title: 'Hip Hop / Rap', icon: 'mic', origin: 'Nueva York (70s)', ref: 'Tupac, Kendrick Lamar', hit: 'Lose Yourself', tags: ['DJ', 'Cultura'] },
+        { id: 8, title: 'Electrónica (EDM)', icon: 'cpu', origin: 'Auge 80s', ref: 'Daft Punk, Avicii', hit: 'Levels', tags: ['Sintetizadores', 'Beats'] },
+        { id: 9, title: 'Disco', icon: 'disc', origin: 'Años 70', ref: 'Bee Gees, Donna Summer', hit: 'Stayin’ Alive', tags: ['Bailable', 'Groove'] },
+        { id: 10, title: 'Funk', icon: 'speaker', origin: 'EE.UU.', ref: 'James Brown', hit: 'Sex Machine', tags: ['Bajo Potente', 'Ritmo'] },
+        { id: 11, title: 'R&B / Soul', icon: 'heart', origin: 'Evolución Blues', ref: 'Aretha Franklin, Beyoncé', hit: 'Respect', tags: ['Voz', 'Expresión'] },
+        { id: 12, title: 'Reggae', icon: 'palmtree', origin: 'Jamaica', ref: 'Bob Marley', hit: 'No Woman No Cry', tags: ['Relajado', 'Social'] },
+        { id: 13, title: 'Reggaetón', icon: 'fire', origin: 'Puerto Rico', ref: 'Daddy Yankee, Bad Bunny', hit: 'Gasolina', tags: ['Dembow', 'Latino'] },
+        { id: 14, title: 'Latina Tradicional', icon: 'users', origin: 'Latinoamérica', ref: 'Celia Cruz, Gardel', hit: 'La Vida es un Carnaval', tags: ['Salsa', 'Tango', 'Bachata'] },
+        { id: 15, title: 'Country', icon: 'mountain', origin: 'EE.UU. Rural', ref: 'Johnny Cash', hit: 'Ring of Fire', tags: ['Cotidiano', 'Historia'] }
+    ],
+    get filteredGenres() {
+        return this.genres.filter(g => g.title.toLowerCase().includes(this.search.toLowerCase()) || g.tags.some(t => t.toLowerCase().includes(this.search.toLowerCase())));
+    }
+}">
+
+    <nav class="fixed top-0 w-full z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="p-2 bg-purple-600 rounded-lg">
+                    <i data-lucide="headphones" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tighter">MUNDO SONORO</span>
+            </div>
+            <div class="relative w-1/2 max-w-md hidden md:block">
+                <i data-lucide="search" class="absolute left-3 top-2.5 text-zinc-500 w-4 h-4"></i>
+                <input type="text" x-model="search" placeholder="Busca un género o estilo..." 
+                    class="w-full bg-zinc-900 border border-zinc-800 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-purple-500 transition">
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6 text-center animate__animated animate__fadeIn">
+        <h1 class="text-5xl md:text-7xl font-black mb-6 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent">
+            La Música es Energía
+        </h1>
+        <p class="max-w-2xl mx-auto text-zinc-400 text-lg leading-relaxed">
+            Una organización mágica de ritmo, melodía y armonía. Explora cómo los géneros evolucionan, se fusionan y definen nuestra cultura global.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div class="md:hidden mb-8">
+            <input type="text" x-model="search" placeholder="Buscar género..." 
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-3 px-4 text-sm">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template x-for="genre in filteredGenres" :key="genre.id">
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between animate__animated animate__fadeInUp">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-zinc-800 rounded-xl">
+                                <i :data-lucide="genre.icon" class="text-purple-400 w-6 h-6"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 bg-zinc-900 px-2 py-1 rounded" x-text="genre.origin"></span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white" x-text="genre.title"></h3>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <template x-for="tag in genre.tags">
+                                <span class="text-[10px] bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded-full border border-purple-500/20" x-text="tag"></span>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 pt-4 border-t border-zinc-800/50">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="crown" class="w-4 h-4 text-yellow-500"></i>
+                            <span class="text-sm text-zinc-300" x-text="genre.ref"></span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="play-circle" class="w-4 h-4 text-purple-500"></i>
+                            <span class="text-sm text-zinc-400" x-text="genre.hit"></span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </main>
+
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 glass-card rounded-3xl p-8 border-none bg-gradient-to-br from-zinc-900 to-black">
+                <h3 class="text-3xl font-black mb-8 flex items-center gap-3">
+                    <i data-lucide="trending-up" class="text-green-500"></i> Éxitos Globales
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <p class="text-zinc-500 uppercase text-xs font-bold tracking-widest">Top Streaming</p>
+                        <div class="flex justify-between items-center p-3 bg-zinc-950 rounded-xl border border-white/5">
+                            <span class="text-sm">1. Blinding Lights</span>
+                            <span class="text-xs text-zinc-500">The Weeknd</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-950 rounded-xl border border-white/5">
+                            <span class="text-sm">2. Shape of You</span>
+                            <span class="text-xs text-zinc-500">Ed Sheeran</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-zinc-500 uppercase text-xs font-bold tracking-widest">Artistas Top</p>
+                        <div class="flex gap-4 overflow-x-auto pb-2">
+                            <div class="flex-shrink-0 text-center">
+                                <div class="w-16 h-16 rounded-full bg-purple-600 mx-auto flex items-center justify-center font-bold text-xl">TS</div>
+                                <span class="text-[10px] mt-2 block">Taylor Swift</span>
+                            </div>
+                            <div class="flex-shrink-0 text-center">
+                                <div class="w-16 h-16 rounded-full bg-yellow-600 mx-auto flex items-center justify-center font-bold text-xl">BB</div>
+                                <span class="text-[10px] mt-2 block">Bad Bunny</span>
+                            </div>
+                            <div class="flex-shrink-0 text-center">
+                                <div class="w-16 h-16 rounded-full bg-blue-600 mx-auto flex items-center justify-center font-bold text-xl">D</div>
+                                <span class="text-[10px] mt-2 block">Drake</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-purple-600 rounded-3xl p-8 text-white relative overflow-hidden group">
+                <i data-lucide="lightbulb" class="absolute -right-4 -bottom-4 w-32 h-32 opacity-20 group-hover:scale-110 transition-transform"></i>
+                <h4 class="text-2xl font-bold mb-4">Revoluciones</h4>
+                <ul class="space-y-4 text-purple-100 text-sm">
+                    <li class="flex gap-2"><strong>1964:</strong> La explosión del Rock.</li>
+                    <li class="flex gap-2"><strong>1983:</strong> La era electrónica.</li>
+                    <li class="flex gap-2"><strong>1991:</strong> El dominio del Hip Hop.</li>
+                </ul>
+                <div class="mt-8 p-4 bg-white/10 rounded-xl backdrop-blur-md">
+                    <p class="text-xs italic">"Hoy las fronteras han desaparecido: Pop + Reggaetón es la nueva norma."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-12 border-t border-zinc-900">
+        <p class="text-zinc-500 text-xs tracking-widest uppercase">Mundo Sonoro © 2024 | Diseñado para amantes del audio</p>
+    </footer>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+        
+        // Re-inicializar iconos cuando Alpine actualiza el DOM (al filtrar)
+        document.addEventListener('alpine:initialized', () => {
+            Alpine.effect(() => {
+                const search = Alpine.store('search'); 
+                setTimeout(() => lucide.createIcons(), 10);
+            });
+        });
+    </script>
+</body>
+</html>

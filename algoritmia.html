@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoritmia y Ordenamiento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center p-6">
+
+  <h1 class="text-3xl font-bold mb-4">Algoritmia y Ordenamiento en Consola</h1>
+
+  <div class="bg-gray-800 p-6 rounded-2xl shadow-lg w-full max-w-2xl">
+    <p class="mb-4 text-gray-300">
+      Comparación entre <span class="text-blue-400">.sort()</span> y <span class="text-green-400">sorted()</span>,
+      junto con una simulación paso a paso de Bubble Sort.
+    </p>
+
+    <textarea id="inputArray" class="w-full p-2 rounded bg-gray-700 text-white mb-4" placeholder="Ej: 3,1,4,2"></textarea>
+
+    <div class="flex gap-2 mb-4">
+      <button onclick="usarSort()" class="bg-blue-500 px-4 py-2 rounded hover:bg-blue-600">Usar .sort()</button>
+      <button onclick="usarSorted()" class="bg-green-500 px-4 py-2 rounded hover:bg-green-600">Usar sorted()</button>
+      <button onclick="bubbleSort()" class="bg-purple-500 px-4 py-2 rounded hover:bg-purple-600">Bubble Sort paso a paso</button>
+    </div>
+
+    <div id="output" class="bg-black p-4 rounded h-64 overflow-y-auto text-sm font-mono"></div>
+  </div>
+
+  <script>
+    function obtenerArray() {
+      return document.getElementById("inputArray").value
+        .split(",")
+        .map(x => parseInt(x.trim()))
+        .filter(x => !isNaN(x));
+    }
+
+    function imprimir(texto) {
+      const output = document.getElementById("output");
+      output.innerHTML += texto + "<br>";
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function limpiar() {
+      document.getElementById("output").innerHTML = "";
+    }
+
+    function usarSort() {
+      limpiar();
+      let arr = obtenerArray();
+      imprimir("Usando .sort() (modifica el arreglo original):");
+      arr.sort((a,b) => a - b);
+      imprimir("Resultado: [" + arr.join(", ") + "]");
+    }
+
+    function usarSorted() {
+      limpiar();
+      let arr = obtenerArray();
+      imprimir("Simulación de sorted() (no modifica el original):");
+      let copia = [...arr].sort((a,b) => a - b);
+      imprimir("Original: [" + arr.join(", ") + "]");
+      imprimir("Ordenado: [" + copia.join(", ") + "]");
+    }
+
+    function bubbleSort() {
+      limpiar();
+      let arr = obtenerArray();
+      imprimir("> Iniciando Bubble Sort...");
+      let paso = 1;
+
+      for (let i = 0; i < arr.length; i++) {
+        for (let j = 0; j < arr.length - i - 1; j++) {
+          let actual = `[${arr.join(", ")}]`;
+          if (arr[j] > arr[j + 1]) {
+            imprimir(`Paso ${paso}: ${actual} -> Intercambiando ${arr[j]} y ${arr[j+1]}`);
+            let temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+          } else {
+            imprimir(`Paso ${paso}: ${actual} -> ${arr[j]} y ${arr[j+1]} en orden`);
+          }
+          paso++;
+        }
+        imprimir(`Resultado parcial: [${arr.join(", ")}]`);
+      }
+
+      imprimir("> Resultado final: [" + arr.join(", ") + "]");
+    }
+  </script>
+
+</body>
+</html>
